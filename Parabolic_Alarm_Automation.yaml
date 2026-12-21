@@ -219,12 +219,19 @@ condition:
 
 action:
   - action: light.turn_on
+    target:
+      entity_id: !input target_light
+    data:
+      brightness_pct: 1
+
+  - action: light.turn_on
+    target:
+      entity_id: !input target_light
     data:
       color_temp_kelvin: !input start_kelvin_temp
-      brightness_pct: 1
-      entity_id: !input target_light
+
   - delay:
-      seconds: 5
+      seconds: 2
   - action: !input alarm_script
     data:
       target_kelvin: !input target_kelvin_1
