@@ -2,7 +2,7 @@
 # Adapted by WisoBe for personal needs
 # Link: https://github.com/wisobe/HomeAssistant/blob/main/Parabolic_Alarm_Automation.yaml
 blueprint:
-  name: Parabolic Alarm Automation - WisoBe - 0.4.0
+  name: Parabolic Alarm Automation - WisoBe - 0.5.0
   description: Turn a light on based on detected motion
   domain: automation
   input:
@@ -23,6 +23,13 @@ blueprint:
     home_deactivated:
       name: Home Deactivated
       description: Sensor for determining if your home is activated or not
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    disable_wakeup:
+      name: Disable Wake-up Procedure
+      description: When enabled, the wake-up procedure will not run.
       selector:
         entity:
           filter:
@@ -194,7 +201,7 @@ trigger:
 condition:
   - condition: time
     weekday: !input weekdays
-
+  
   - condition: or
     conditions:
       - condition: state
@@ -212,7 +219,9 @@ condition:
   - condition: state
     entity_id: !input home_deactivated
     state: "off"
-
+  - condition: state
+    entity_id: !input disable_wakeup
+    state: "off"
   - condition: state
     entity_id: !input person
     state: "home"
